@@ -1,0 +1,44 @@
+# УГАДАЙКА ЧИСЕЛ #
+from random import*
+zagad_chislo=randint(1, 100)
+aptemps=0
+print("Добро пожаловать в числовую угадайку! :)")
+print("Введите число от 1 до 100:")
+def is_valid(num):
+    try:
+        num = int(num)
+
+        if num > 9999999999999 or num < -9999999999999:
+            print("Ты хоть цифры эти знаешь?)))")
+            return False
+
+        if 1 <= num <= 100:
+            return True
+        else:
+            print('Число вне допустимого предела от 1 до 100!')
+            return False
+
+    except ValueError:
+        print("И давно", num, "считается числом?)")
+        return False
+
+while True:
+    popitka=input()
+    aptemps+=1
+    if is_valid(popitka):
+        if int(popitka)<zagad_chislo:
+            print("Слишком мало, попробуйте еще раз")
+        elif int(popitka)>zagad_chislo:
+            print("Слишком много, попробуйте еще раз")
+        elif int(popitka)==zagad_chislo:
+            print("Вы угадали число, поздравляем!)")
+            print("Вам потребовалось", aptemps, "попыток")
+            print("Сыграем еще разок? (yes/no)")
+            zagad_chislo = randint(1, 100)
+            aptemps=0
+            otvet=input()
+            if otvet=="no":
+                print("Ладно, спасибо за игру. Еще увидимся...")
+                break
+            elif otvet!="no":
+                print("Отлично! тогда продолжаем)")
